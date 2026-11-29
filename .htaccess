@@ -11,4 +11,4 @@ Options -Indexes
 <FilesMatch "^\.ovhconfig$">
     Require all denied
 </FilesMatch>
-RedirectMatch 404 ^/(\.idea|\.git|docs|documents|includes|tools|src|vendor|var)(/|$)
+RewriteRule ^(\.git|\.idea|docs|documents|includes|tools|src|vendor|var)(/|$) - [R=404,L]
