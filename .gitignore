@@ -1,2 +1,11 @@
 .idea
 documents
+var/mail-attachments/*
+!var/mail-attachments/dummy.txt
+/docs/DEPLOY.md
+/AGENTS.md
+/docs/DECISIONS.md
+/docs/PLAN-openid-connect.md
+/docs/README.md
+/tools/smoke-fixtures.php
+/tools/smoke-test.ps1
