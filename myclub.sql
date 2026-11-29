@@ -151,3 +151,5 @@ CREATE TABLE myclub_mail_queue
     LastError   text,
     INDEX mail_queue_sent (SentAt)
 );
+
+ALTER TABLE myclub_mail_queue ADD COLUMN Attachments text NULL AFTER Body;

@@ -7,6 +7,7 @@ require_once(__DIR__ . '/../includes/mailer.php');
 
 $mailer = new Mailer($dbh);
 $sent = $mailer->processQueue();
+$mailer->cleanupAttachments();
 echo date('c') . " sent=$sent pending=" . $mailer->pendingCount() . "\n";
 
 // Keep 90 days of history
