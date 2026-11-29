@@ -3,6 +3,7 @@ session_start();
 error_reporting(0);
 include('../includes/dbconnection.php');
 include('../includes/dbconstants.php');
+require_once('../includes/mailer.php');
 require_once('utils.php');
 if (!$_SESSION['userId']) {
     header('location:logout.php');
@@ -83,12 +84,9 @@ if (!$_SESSION['userId']) {
                 $message .= "Il est vivement conseillé de modifier ce mot de passe lors de votre première connexion.<br /><br />";
                 $message .= $constants['MAIL_NEW_MEMBER_FOOTER'];
                 $message .= "<br /><br />Veuillez s'il vous plaît ne pas répondre à ce mail.";
-                $headers = "From:".$constants['MAIL_FROM']." \r\n";
-                $headers .= "Reply-to:" . $reply." \r\n";
-                $headers .= "MIME-Version: 1.0\r\n";
-                $headers .= "Content-type: text/html; charset=UTF-8 \r\n";
-                $headers .= "X-Mailer: PHP/" . phpversion();
-                $ret = mail($email,$subject,$message,$headers);
+                $mailer = new Mailer($dbh);
+                $mailer->queue($email, $subject, $message, $reply);
+                $mailer->processQueue();
             }
 
             echo "<script>window.location.href ='manage-members.php'</script>";

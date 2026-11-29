@@ -9,7 +9,7 @@ if (!$_SESSION['userId']) {
     header('location:dashboard.php');
 } else {
 
-    require_once('pdf/tcpdf_include.php');
+    require_once('pdf/tcpdf.php');
 
 // extend TCPF with custom functions
     class MYPDF extends TCPDF
