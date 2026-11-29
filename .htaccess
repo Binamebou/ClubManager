@@ -1,3 +1,14 @@
 RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+Options -Indexes
+
+# Never serve dumps, docs, config or dot files
+<FilesMatch "(\.(sql|md|env|ini|log|bak)|^\..*)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^\.ovhconfig$">
+    Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/(\.idea|\.git|docs|documents|includes|tools|src|vendor|var)(/|$)
