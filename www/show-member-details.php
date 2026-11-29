@@ -53,7 +53,7 @@ if (!$_SESSION['userId']) {
                                             if (file_exists($photo)) { ?>
 
                                                 <tr class="active">
-                                                    <td><a href="<?php echo $photo; ?>" download="<?php echo $row->LastName . "_" . $row->FirstName . ".png"; ?>"><img src="<?php echo $photo; ?>" height="70" width="70"></a></td>
+                                                    <td><a href="member-photo.php?id=<?php echo $row->ID; ?>&download=1"><img src="member-photo.php?id=<?php echo $row->ID; ?>&v=<?php echo filemtime($photo); ?>" height="70" width="70"></a></td>
                                                     <td></td>
                                                 </tr>
 
