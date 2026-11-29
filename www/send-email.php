@@ -3,6 +3,7 @@ session_start();
 error_reporting(0);
 include('../includes/dbconnection.php');
 include('../includes/dbconstants.php');
+require_once('../includes/mailer.php');
 if (!$_SESSION['userId']) {
     header('location:logout.php');
 } else if (!($_SESSION['ROLE_ADMIN'] || $_SESSION['ROLE_MAILING'])) {
@@ -13,11 +14,6 @@ if (!$_SESSION['userId']) {
         $reply = $_POST['respond'];
         $subject = $_POST['subject'];
         $message = $_POST['message'];
-        $headers = "From:".$constants['MAIL_FROM']." \r\n";
-        $headers .= "Reply-to:" . $reply." \r\n";
-        $headers .= "MIME-Version: 1.0\r\n";
-        $headers .= "Content-type: text/html; charset=UTF-8 \r\n";
-        $headers .= "X-Mailer: PHP/" . phpversion();
 
         if ($_POST['inactive']) {
             $sql = "SELECT Email from myclub_member where Mailing = 1";
@@ -28,9 +24,20 @@ if (!$_SESSION['userId']) {
         $query = $dbh->prepare($sql);
         $query->execute();
         $results = $query->fetchAll(PDO::FETCH_OBJ);
+        $mailer = new Mailer($dbh);
+        $queued = 0;
         foreach ($results as $row) {
-            $ret = mail($row->Email,$subject,$message,$headers);
+            if ($mailer->queue($row->Email, $subject, $message, $reply)) {
+                $queued++;
+            }
         }
+        $sent = $mailer->processQueue();
+        $pending = $mailer->pendingCount();
+        $info = "$queued e-mail(s) préparé(s), $sent envoyé(s) maintenant.";
+        if ($pending > 0) {
+            $info .= " $pending restant(s) seront envoyés automatiquement dans les prochaines heures (limite OVH).";
+        }
+        echo "<script>alert(" . json_encode($info) . ");</script>";
 
     }
 

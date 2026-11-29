@@ -137,3 +137,17 @@ CREATE TABLE myclub_training_actions
     Comment     text
 );
 
+
+CREATE TABLE myclub_mail_queue
+(
+    ID          int(10) primary key auto_increment,
+    Recipient   varchar(255) not null,
+    ReplyTo     varchar(255),
+    Subject     varchar(255) not null,
+    Body        mediumtext   not null,
+    CreatedAt   timestamp DEFAULT current_timestamp(),
+    SentAt      datetime null,
+    Attempts    int default 0 not null,
+    LastError   text,
+    INDEX mail_queue_sent (SentAt)
+);

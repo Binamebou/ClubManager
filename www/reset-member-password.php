@@ -3,6 +3,7 @@ session_start();
 error_reporting(0);
 include('../includes/dbconnection.php');
 include('../includes/dbconstants.php');
+require_once('../includes/mailer.php');
 if (!$_SESSION['userId']) {
     header('location:logout.php');
 } else if (!($_SESSION['ROLE_ADMIN'] || $_SESSION['ROLE_MANAGER'])) {
@@ -36,12 +37,9 @@ if (!$_SESSION['userId']) {
         $message .= "Il est vivement conseillé de modifier ce mot de passe lors de votre prochaine connexion.<br /><br />";
         $message .= $constants['MAIL_NEW_PASSWORD_FOOTER'];
         $message .= "<br /><br />Veuillez s'il vous plaît ne pas répondre à ce mail.";
-        $headers = "From:".$constants['MAIL_FROM']." \r\n";
-        $headers .= "Reply-to:" . $reply." \r\n";
-        $headers .= "MIME-Version: 1.0\r\n";
-        $headers .= "Content-type: text/html; charset=UTF-8 \r\n";
-        $headers .= "X-Mailer: PHP/" . phpversion();
-        $ret = mail($member->Email,$subject,$message,$headers);
+        $mailer = new Mailer($dbh);
+        $mailer->queue($member->Email, $subject, $message, $reply);
+        $mailer->processQueue();
 
         echo '<script>alert("Le mot de passe a été mis à jour et envoyé par mail")</script>';
         echo "<script type='text/javascript'> document.location ='manage-members.php'; </script>";
